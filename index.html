@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#4f9fd0;--sky-d:#2f6f9c;--ink:#1f3447;--mute:#5d7385;--line:#cfe2f0;--bg:#f2f8fc;--card:#fff;--tint:#e8f3fb;--err:#a8412f;--ok:#2f7a5b}
+:root{--sky:#1888a0;--sky-d:#0f6a80;--ink:#2f3a40;--mute:#6b7378;--line:#cfe3e8;--bg:#f3f8f9;--card:#fff;--tint:#e5f2f5;--err:#a8412f;--ok:#2f7a5b}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.85;font-size:16px}
@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 <body>
 <style>
 .wrap{max-width:820px;margin:0 auto;padding:20px 14px 60px}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(47,111,156,.08);overflow:hidden}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(15,106,128,.08);overflow:hidden}
 .top{display:grid;grid-template-columns:96px 1fr 96px;align-items:center;gap:10px;padding:22px 22px 8px}
 .top img{width:100%;height:auto;display:block}
 .top .mid{text-align:center}
@@ -33,7 +33,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 .meta{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;padding:16px 22px 4px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 14px;font-size:14px}
 .chip b{color:var(--sky-d);font-weight:600}
-.note{margin:16px 22px 6px;background:#f6fbff;border:1px solid var(--line);border-inline-start:5px solid var(--sky);border-radius:12px;padding:12px 16px;font-family:Amiri,serif;font-size:21px;line-height:1.9;text-align:center;color:var(--ink)}
+.note{margin:16px 22px 6px;background:#f5fafb;border:1px solid var(--line);border-inline-start:5px solid var(--sky);border-radius:12px;padding:12px 16px;font-family:Amiri,serif;font-size:21px;line-height:1.9;text-align:center;color:var(--ink)}
 @media (max-width:560px){.top{grid-template-columns:64px 1fr 64px;padding:16px 12px 6px}.bism{font-size:19px}.inst{font-size:14px}.band h1{font-size:18px}.note{font-size:18px}}
 </style>
 <div class="wrap">
@@ -66,14 +66,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 .grid{display:grid;grid-template-columns:repeat(3,1fr) 0.8fr;gap:12px}
 .fld label{display:block;font-size:14px;color:var(--mute);margin-bottom:2px}
 .fld input,.ans textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;transition:border-color .15s,box-shadow .15s}
-.fld input:focus,.ans textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(79,159,208,.2)}
+.fld input:focus,.ans textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(24,136,160,.2)}
 .bad{border-color:var(--err)!important}
 @media (max-width:640px){.grid{grid-template-columns:1fr 1fr}.sec{padding:8px 14px 0}}
 .inst-line{font-size:15px;color:var(--mute);margin:0 0 4px}
 .counter{display:inline-block;margin-inline-start:auto;font-size:13.5px;font-weight:600;background:var(--tint);color:var(--sky-d);border-radius:999px;padding:1px 12px;white-space:nowrap}
 .counter.full{background:#e3f4ec;color:var(--ok)}
 .q{border:1.5px solid var(--line);border-radius:14px;margin:0 0 10px;background:#fff;transition:border-color .15s,background .15s}
-.q.on{border-color:var(--sky);background:#f7fbfe}
+.q.on{border-color:var(--sky);background:#f5fafb}
 .q.lock{opacity:.55}
 .pick{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
 .q.lock .pick{cursor:not-allowed}
@@ -85,15 +85,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 .ans{padding:0 14px 14px}
 .q.on .ans{display:block}
 .ans textarea{min-height:96px;resize:vertical;line-height:1.8}
-.hint{font-size:13px;color:var(--mute);margin:4px 2px 0;display:flex;justify-content:space-between}
+.hint{font-size:13px;color:var(--mute);margin:4px 2px 0;display:flex;justify-content:flex-end}
 .errs{display:none;margin:14px 22px 0;border:1px solid #e6c2ba;background:#fcf3f1;color:var(--err);border-radius:12px;padding:10px 16px;font-size:15px}
 .errs ul{margin:4px 0 0;padding-inline-start:20px}
 .bar{padding:18px 22px 26px;display:flex;gap:10px;flex-wrap:wrap}
 .btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:11px 26px;cursor:pointer;background:var(--sky-d);color:#fff;transition:background .15s}
-.btn:hover{background:#255d84}
+.btn:hover{background:#0b5466}
 .btn.alt{background:#fff;color:var(--sky-d);border:1.5px solid var(--sky)}
 .btn.alt:hover{background:var(--tint)}
-.btn:focus-visible{outline:3px solid rgba(79,159,208,.45);outline-offset:2px}
+.btn:focus-visible{outline:3px solid rgba(24,136,160,.45);outline-offset:2px}
 .foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:14px}
 </style>
   <form id="f" novalidate>
@@ -124,7 +124,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 #res{display:none;padding:18px 22px 28px}
 #res h2{margin:0 0 4px;font-size:20px;color:var(--sky-d)}
 .ok{color:var(--ok);font-weight:600;margin:0 0 12px}
-.card{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:#fbfdff}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:#fafcfc}
 .card .k{font-size:13.5px;color:var(--mute);margin:0}
 .card .v{margin:0;white-space:pre-wrap;word-break:break-word}
 .rg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -148,22 +148,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 </div>
 
 <style>
-#pdfsheet{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1f3447;direction:rtl;padding:34px 46px 40px;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.8;font-size:15px}
+#pdfsheet{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#2f3a40;direction:rtl;padding:34px 46px 40px;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.8;font-size:15px}
 #pdfsheet .ph{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #pdfsheet .ph img{width:92px;height:auto}
 #pdfsheet .pm{text-align:center;flex:1}
-#pdfsheet .pb{font-family:Amiri,serif;font-size:24px;color:#2f6f9c;margin:0}
+#pdfsheet .pb{font-family:Amiri,serif;font-size:24px;color:#0f6a80;margin:0}
 #pdfsheet .pi{font-weight:700;font-size:17px;margin:0}
-#pdfsheet .pt{background:#e8f3fb;border-block:1px solid #cfe2f0;text-align:center;padding:8px;margin:14px 0 10px}
-#pdfsheet .pt b{font-size:19px;color:#2f6f9c}
-#pdfsheet .pt div{font-size:13.5px;color:#5d7385}
+#pdfsheet .pt{background:#e5f2f5;border-block:1px solid #cfe3e8;text-align:center;padding:8px;margin:14px 0 10px}
+#pdfsheet .pt b{font-size:19px;color:#0f6a80}
+#pdfsheet .pt div{font-size:13.5px;color:#6b7378}
 #pdfsheet table{width:100%;border-collapse:collapse;margin:8px 0 14px}
-#pdfsheet td{border:1px solid #cfe2f0;padding:6px 10px;font-size:14.5px}
-#pdfsheet td.k{background:#f2f8fc;color:#5d7385;width:22%}
-#pdfsheet .qb{border:1px solid #cfe2f0;border-radius:8px;margin:0 0 10px;overflow:hidden}
-#pdfsheet .qq{background:#f2f8fc;padding:6px 12px;font-weight:600;font-size:14.5px}
+#pdfsheet td{border:1px solid #cfe3e8;padding:6px 10px;font-size:14.5px}
+#pdfsheet td.k{background:#f1f7f9;color:#6b7378;width:22%}
+#pdfsheet .qb{border:1px solid #cfe3e8;border-radius:8px;margin:0 0 10px;overflow:hidden}
+#pdfsheet .qq{background:#f1f7f9;padding:6px 12px;font-weight:600;font-size:14.5px}
 #pdfsheet .qa{padding:8px 12px;white-space:pre-wrap;word-break:break-word}
-#pdfsheet .pf{text-align:center;color:#5d7385;font-size:12px;margin-top:10px}
+#pdfsheet .pf{text-align:center;color:#6b7378;font-size:12px;margin-top:10px}
 </style>
 <div id="pdfsheet" aria-hidden="true"></div>
 <script>
@@ -201,8 +201,7 @@ Q.forEach(function(t,i){
   var ta=document.createElement("textarea");ta.id="a"+i;ta.maxLength=700;ta.placeholder="اكتبي إجابتك باختصار…";
   var h=document.createElement("div");h.className="hint";
   var hc=document.createElement("span");hc.textContent="0 / 700";
-  var hm=document.createElement("span");hm.textContent="الإجابة المختصرة تكفي";
-  h.appendChild(hm);h.appendChild(hc);
+  h.appendChild(hc);
   a.appendChild(ta);a.appendChild(h);
   d.appendChild(l);d.appendChild(a);qs.appendChild(d);
   cards.push({d:d,ta:ta,hc:hc});

@@ -338,8 +338,8 @@ async function send(r,blob){
   fd.append("attachment",blob,fileName(r));
   fd.append("_subject","تسليم اختبار آداب حملة القرآن — "+r.name+" — شعبة "+r.sec);
   fd.append("_captcha","false");fd.append("_template","table");
-  fd.append("student_name",r.name);fd.append("section",r.sec);fd.append("course",COURSE);fd.append("exam_day",DAY);
-  r.items.forEach(function(it,j){fd.append("q"+(j+1)+"_"+it.n,it.q+"\n"+it.a)});
+  fd.append("اسم الطالبة",r.name);fd.append("رقم الشعبة",r.sec);fd.append("المقرر",COURSE);fd.append("يوم الاختبار",DAY);
+  r.items.forEach(function(it){fd.append("السؤال "+D[it.n],it.q+"\n\nالإجابة: "+it.a)});
   var resp=await fetch(ENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}});
   var j=null;try{j=await resp.json()}catch(e){}
   if(!resp.ok||!j||String(j.success)!=="true")throw new Error("send failed");

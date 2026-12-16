@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>إجابات اختبار الأعمال الفصلية — آداب حملة القرآن</title>
-<meta name="claude:search" content="موقع عربي لاستعراض إجابات الطالبات في اختبار الأعمال الفصلية لمقرر آداب حملة القرآن. يعرض نظرة عامة بالأرقام وعدد المجيبات عن كل سؤال، وقائمة الطالبات مع التصفية حسب الشعبة والبحث بالاسم، وإجابات كل سؤال من الأسئلة العشرة في بطاقات. تصميم هادئ بخلفية خضراء فاتحة وبطاقات بيضاء، يشبه لوحة متابعة أو أرشيف إجابات.">
+<meta name="claude:search" content="موقع عربي لاستعراض إجابات الطالبات ودرجاتهن في اختبار الأعمال الفصلية لمقرر آداب حملة القرآن. يعرض نظرة عامة بالأرقام وعدد المجيبات عن كل سؤال، وقائمة الطالبات مع التصفية حسب الشعبة والبحث بالاسم، وإجابات كل سؤال من الأسئلة العشرة في بطاقات. تصميم هادئ بخلفية خضراء فاتحة وبطاقات بيضاء، يشبه لوحة متابعة أو أرشيف إجابات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -236,6 +236,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink-2);f
       <span class="eyebrow">الفصل الأول · المستوى الأول · عام 1448 هـ</span>
       <h1>إجابات اختبار الأعمال الفصلية لمادة آداب حملة القرآن الكريم</h1>
       <p class="sub">مقرر آداب متعلم القرآن وحامله · يوم الاختبار: الأربعاء <bdi dir="ltr">7/7/1448</bdi> هـ الموافق <bdi dir="ltr">16/12/2026</bdi> م · أستاذ المادة د. إبراهيم بن عبدالعزيز بن أحمد الخضيري.</p>
+      <p class="sub" style="margin-top:6px">صُحّحت الإجابات على الإجابة النموذجية: الدرجة الكاملة 60، لكل سؤال 6 درجات، ودرجتان لكل أمر صحيح تذكره الطالبة.</p>
     </div>
     <div class="grid kpis" id="kpis"></div>
     <div class="grid two">
@@ -263,6 +264,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink-2);f
         <option value="name">الاسم (أبجدي)</option>
         <option value="time">الأسبق تسليمًا</option>
         <option value="time-desc">الأحدث تسليمًا</option>
+        <option value="grade">الأقل درجة أولًا</option>
       </select>
     </div>
     <div class="chips" id="s-chips" role="group" aria-label="تصفية حسب الشعبة"></div>
@@ -330,7 +332,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink-2);f
   function cmpName(a,b){return norm(a).localeCompare(norm(b),'ar');}
   function words(s){return s.split(/\s+/).filter(Boolean).length;}
   function metaEl(r){
-    return el('span',{class:'meta'},[el('span',{class:'pill num',text:'شعبة '+r.s}),el('span',{class:'small num'},['سلّمت الساعة ',el('bdi',{dir:'ltr',text:r.t})])]);
+    return el('span',{class:'meta'},[el('span',{class:'pill num'+(r.g<DATA.max_per_q?' warn':''),text:'الدرجة '+r.g+' من '+DATA.max_per_q}),el('span',{class:'pill num',text:'شعبة '+r.s}),el('span',{class:'small num'},['سلّمت الساعة ',el('bdi',{dir:'ltr',text:r.t})])]);
   }
   function qTitle(k){return QS.filter(function(q){return q.key===k})[0].title;}
 
@@ -344,7 +346,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink-2);f
     Object.keys(BY).forEach(function(n){
       var rs=BY[n], set={};
       rs.forEach(function(r){set[r.q]=true});
-      S.push({name:n,recs:rs,qset:set,count:Object.keys(set).length,sec:rs[0].s,t:rs[0].t,o:rs[0].o,nn:norm(n)});
+      S.push({name:n,recs:rs,qset:set,count:Object.keys(set).length,total:rs.reduce(function(a,r){return a+(r.g||0)},0),sec:rs[0].s,t:rs[0].t,o:rs[0].o,nn:norm(n)});
     });
     buildOverview(); buildStudents(); buildQuestions();
     document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){go(t.getAttribute('data-view'))})});
@@ -379,8 +381,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink-2);f
       ['users','عدد الطالبات',S.length,''],
       ['list','أسئلة الاختبار',N,''],
       ['doc','إجمالي الإجابات',DATA.records.length,''],
-      ['chart','عدد الشعب',Object.keys(secs).length,''],
-      ['check','أجبن عن جميع الأسئلة',all,'من '+S.length]
+      ['chart','متوسط الدرجات',(S.reduce(function(a,s){return a+s.total},0)/S.length).toFixed(1),'من '+DATA.max_total],
+      ['check','حصلن على الدرجة الكاملة',S.filter(function(s){return s.total===DATA.max_total}).length,'من '+S.length]
     ];
     var k=$('kpis');
     items.forEach(function(it){
@@ -429,14 +431,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink-2);f
       if(sort==='name')return cmpName(a.name,b.name);
       if(sort==='time')return a.o.localeCompare(b.o);
       if(sort==='time-desc')return b.o.localeCompare(a.o);
+      if(sort==='grade')return a.total-b.total||cmpName(a.name,b.name);
       return a.sec-b.sec||cmpName(a.name,b.name);
     });
     $('s-count').textContent=rows.length+' طالبة'+(state.sec?' في شعبة '+state.sec:'');
     var list=$('s-list'); list.textContent='';
     if(!rows.length){list.appendChild(el('div',{class:'empty',text:'لا توجد طالبات مطابقات. جرّب اسمًا آخر أو اختر شعبة أخرى.'}));return;}
-    list.appendChild(el('div',{class:'row head'},[el('span'),el('span',{text:'الطالبة'}),el('span',{text:'الأسئلة المجاب عنها'}),el('span',{text:'الشعبة'}),el('span',{text:'وقت التسليم'})]));
+    list.appendChild(el('div',{class:'row head'},[el('span'),el('span',{text:'الطالبة'}),el('span',{text:'الدرجة'}),el('span',{text:'الشعبة'}),el('span',{text:'وقت التسليم'})]));
     rows.forEach(function(s,i){
-      var prog=el('span',{class:'c3 num'},['أجابت عن ',el('b',{text:String(s.count)}),' من '+N+' أسئلة']);
+      var prog=el('span',{class:'c3 num'},[el('b',{text:String(s.total)}),' من '+DATA.max_total+(s.total<DATA.max_total?'':' ✓')]);
       list.appendChild(el('button',{class:'row',onclick:function(){openDrawer(s.name)}},[
         el('span',{class:'idx num',text:String(i+1)}),el('span',{class:'name',text:s.name}),prog,
         el('span',{class:'c4'},[el('span',{class:'pill num',text:'شعبة '+s.sec})]),
@@ -490,6 +493,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink-2);f
       : el('span',{class:'who',style:'cursor:default',text:r.n});
     var body=el('div',{class:'ans-body',text:r.a});
     var card=el('div',{class:'ans'},[el('div',{class:'ans-top'},[who,metaEl(r)]),body]);
+    if(r.gn)card.appendChild(el('p',{class:'small',style:'color:var(--warn);margin:8px 0 0',text:'ملاحظة التصحيح: '+r.gn}));
     if(r.a.length>420||r.a.split('\n').length>7){
       body.classList.add('clamp');
       var b=el('button',{class:'more',text:'عرض الإجابة كاملة',onclick:function(){
@@ -508,9 +512,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink-2);f
     var d=$('drawer'); d.textContent='';
     var N=QS.length;
     d.appendChild(el('div',{class:'dh'},[
-      el('div',{class:'dh-top'},[el('div',null,[el('h2',{text:s.name}),el('p',{class:'hint num',text:'شعبة '+s.sec+' · أجابت عن '+s.count+' من '+N+' أسئلة'})]),el('button',{class:'x','aria-label':'إغلاق',text:'×',onclick:closeDrawer})]),
+      el('div',{class:'dh-top'},[el('div',null,[el('h2',{text:s.name}),el('p',{class:'hint num',text:'شعبة '+s.sec+' · الدرجة '+s.total+' من '+DATA.max_total})]),el('button',{class:'x','aria-label':'إغلاق',text:'×',onclick:closeDrawer})]),
       el('div',{class:'sumgrid'},[
-        el('div',{class:'sum'},[el('b',{class:'num',text:s.count+'/'+N}),el('span',{text:'أسئلة مجاب عنها'})]),
+        el('div',{class:'sum'},[el('b',{class:'num',text:s.total+'/'+DATA.max_total}),el('span',{text:'الدرجة'})]),
         el('div',{class:'sum'},[el('b',{class:'num',text:'شعبة '+s.sec}),el('span',{text:'الشعبة'})]),
         el('div',{class:'sum'},[el('b',{class:'num'},[el('bdi',{dir:'ltr',text:s.t})]),el('span',{text:'وقت التسليم'})])
       ])

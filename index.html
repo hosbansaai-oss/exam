@@ -168,6 +168,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 <div id="pdfsheet" aria-hidden="true"></div>
 <script>
 (function(){
+var f=document.getElementById("f"),r=document.getElementById("res");
+if(f)f.remove();if(r)r.remove();
+var m=document.createElement("section");
+m.setAttribute("role","status");
+m.style.cssText="margin:22px;padding:22px 18px;border:1px solid var(--line);border-inline-start:5px solid var(--sky);border-radius:14px;background:#f5fafb;text-align:center";
+m.innerHTML='<h2 style="margin:0 0 6px;font-size:21px;color:var(--sky-d)">أُغلق الاختبار</h2><p style="margin:0;color:var(--ink)">انتهت مدة اختبار الأعمال الفصلية، ولم يعد هذا النموذج يستقبل إجابات.</p><p style="margin:6px 0 0;color:var(--mute);font-size:14.5px">مع تمنياتنا للجميع بالتوفيق والسداد.</p>';
+document.getElementById("sheet").appendChild(m);
+try{localStorage.removeItem("bayan-adab-draft-v1")}catch(e){}
+})();
+(function(){
+return;
 var DAY="الأربعاء 7/7/1448هـ — الموافق 16/12/2026م";
 var COURSE="آداب متعلم القرآن وحامله";
 var Q=[
